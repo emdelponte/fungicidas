@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eficácia de fungicidas: módulo soja</title>
+  <script>
+    // aplica o tema salvo (ou o do sistema) antes de desenhar a página, para não piscar
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (t !== "claro" && t !== "escuro") {
+        t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      }
+      document.documentElement.setAttribute("data-tema", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-in">
+      <div class="marca">
+        <span class="logo"><img src="rft.png" alt="Rede Fitossanidade Tropical" onerror="this.parentNode.style.display='none'"></span>
+        <div>
+          <h1>Eficácia de fungicidas químicos e biológicos</h1>
+          <p class="sub">Classificação por doença · módulo soja</p>
+        </div>
+      </div>
+      <button id="tema" class="btn-tema" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <svg class="ic-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="ic-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        <span class="tema-txt"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="pagina">
+    <section class="painel" aria-label="Filtros">
+      <div class="linha">
+        <div class="campo">
+          <label for="doenca">Doença</label>
+          <div class="select-wrap"><select id="doenca"></select></div>
+        </div>
+        <div class="campo campo-busca">
+          <label for="busca">Buscar (nome ou ingrediente ativo)</label>
+          <div class="busca-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="busca" placeholder="Digite para filtrar..." autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div class="linha">
+        <div class="campo">
+          <span class="rotulo" id="rot-tipo">Tipo de fungicida</span>
+          <div class="segmento" role="radiogroup" aria-labelledby="rot-tipo">
+            <input type="radio" name="tipo_produto" id="tipo_quimico" value="quimico" checked>
+            <label for="tipo_quimico">Químico</label>
+            <input type="radio" name="tipo_produto" id="tipo_biologico" value="biologico">
+            <label for="tipo_biologico">Biológico</label>
+          </div>
+        </div>
+        <div class="campo">
+          <span class="rotulo" id="rot-classes">Classes de eficácia</span>
+          <div id="classes" class="chips" role="group" aria-labelledby="rot-classes"></div>
+        </div>
+      </div>
+
+      <div id="mensagem_biologico"></div>
+
+      <div id="carregar-manual" class="manual" hidden>
+        <label for="arquivo">Não foi possível ler <code>dados3.xlsx</code> automaticamente. Selecione a planilha:</label>
+        <input type="file" id="arquivo" accept=".xlsx,.xls">
+      </div>
+    </section>
+
+    <div id="status" class="status" aria-live="polite"></div>
+    <div id="cards" class="grade"></div>
+
+    <section class="rodape">
+      <div class="bloco">
+        <h2>Legenda de eficácia</h2>
+        <ul class="legenda">
+          <li><span class="badge-eficacia" style="--c:#d9534f">F</span>Fraca <small>0% a &lt;20%</small></li>
+          <li><span class="badge-eficacia" style="--c:#f0ad4e">R</span>Razoável <small>20% a &lt;40%</small></li>
+          <li><span class="badge-eficacia" style="--c:#5cb85c">B</span>Boa <small>40% a &lt;60%</small></li>
+          <li><span class="badge-eficacia" style="--c:#2e7d32">MB</span>Muito boa <small>60% a &lt;80%</small></li>
+          <li><span class="badge-eficacia" style="--c:#0275d8">E</span>Excelente <small>80% a 100%</small></li>
+        </ul>
+      </div>
+      <div class="bloco">
+        <h2>Grupos de fungicidas</h2>
+        <ul class="grupos">
+          <li><b>Grupo 1 MBC</b> metil benzimidazol carbamato</li>
+          <li><b>Grupo 2</b> dicarboxamida</li>
+          <li><b>Grupo 3 IDM</b> inibidores da desmetilação</li>
+          <li><b>Grupo 7 ISDH</b> inibidores da succinato desidrogenase</li>
+          <li><b>Grupo 11 IQe</b> inibidores de quinona externa</li>
+          <li><b>Grupo 29</b> 2,6-dinitro-anilina</li>
+          <li><b>Grupo M 01</b> inorgânico</li>
+          <li><b>Grupo M 03</b> ditiocarbamato</li>
+          <li><b>Grupo M 05</b> cloronitrila</li>
+          <li><b>BM 02</b> produtos biológicos com múltiplo modo de ação</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="referencia">
+      <p><strong>Referência:</strong>
+        GODOY, C. V.; MEYER, M. C.; CARVALHO, A. C. C. de.
+        <em>Eficácia de fungicidas para controle das principais doenças na cultura da soja.</em>
+        Londrina: Embrapa Soja, 2025. 1 folder. Folder 02/2025, ago. 2025.
+        Disponível em: <a href="http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1178795" target="_blank" rel="noopener">Infoteca Embrapa</a>.</p>
+      <p>Créditos do app: Laboratório de Epidemiologia UFV</p>
+    </footer>
+  </main>
+
+  <!-- SheetJS: leitura do .xlsx no navegador -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="js/etl.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

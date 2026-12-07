@@ -1,0 +1,320 @@
+/*
+ * Tema claro e escuro. O atributo data-tema="claro|escuro" no <html> escolhe as cores.
+ * Verde da marca: #2e7d32. Cores das classes de eficácia iguais às do app Shiny.
+ */
+:root,
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --bg: #f2f6f3;
+  --bg-topo: #ffffff;
+  --sup: #ffffff;
+  --sup-2: #f6faf7;
+  --borda: #dde7df;
+  --ink: #153a1d;
+  --ink-2: #4c6352;
+  --marca: #2e7d32;
+  --marca-ink: #ffffff;
+  --marca-suave: #e3f1e4;
+  --foco: rgba(46, 125, 50, 0.3);
+  --sombra: 0 1px 2px rgba(21, 58, 29, 0.06), 0 4px 16px rgba(21, 58, 29, 0.06);
+  --sombra-hover: 0 2px 4px rgba(21, 58, 29, 0.08), 0 10px 28px rgba(21, 58, 29, 0.12);
+  --aviso-bg: #fff6d9;
+  --aviso-ink: #7a5a00;
+  --aviso-borda: #f3dc8c;
+}
+
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --bg: #0e1511;
+  --bg-topo: #121c16;
+  --sup: #16211a;
+  --sup-2: #1b2920;
+  --borda: #26382c;
+  --ink: #e4efe6;
+  --ink-2: #9db4a3;
+  --marca: #5fbf65;
+  --marca-ink: #0e1511;
+  --marca-suave: #1f3a25;
+  --foco: rgba(95, 191, 101, 0.35);
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.25);
+  --sombra-hover: 0 2px 4px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.4);
+  --aviso-bg: #3a2f0f;
+  --aviso-ink: #f3d77c;
+  --aviso-borda: #5c4a14;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+a { color: var(--marca); }
+code { font-size: 0.9em; }
+
+/* ---------- topo ---------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg-topo) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--borda);
+}
+.topo-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px max(4vw, 16px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.marca { display: flex; align-items: center; gap: 16px; }
+.logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--borda);
+}
+.logo img { display: block; width: 112px; height: auto; }
+.topo h1 { font-size: clamp(17px, 2.2vw, 22px); line-height: 1.2; margin: 0; font-weight: 700; text-wrap: balance; }
+.sub { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; }
+
+.btn-tema {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--sup);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-tema:hover { border-color: var(--marca); }
+.btn-tema:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--foco); }
+.btn-tema svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.btn-tema .ic-lua { fill: currentColor; stroke: none; }
+/* mostra o ícone do tema para o qual o botão vai trocar */
+:root[data-tema="claro"] .ic-sol { display: none; }
+:root[data-tema="escuro"] .ic-lua { display: none; }
+
+/* ---------- página ---------- */
+.pagina { max-width: 1240px; margin: 0 auto; padding: 24px max(4vw, 16px) 40px; }
+
+.painel {
+  background: var(--sup);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+}
+.linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px 24px; }
+.campo { display: grid; gap: 8px; align-content: start; }
+.campo label, .rotulo { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+
+select, input[type="search"] {
+  width: 100%;
+  min-height: 46px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--sup-2);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 0 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+select { appearance: none; padding-right: 40px; cursor: pointer; }
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--ink-2);
+  border-bottom: 2px solid var(--ink-2);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.busca-wrap { position: relative; }
+.busca-wrap svg {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round;
+}
+.busca-wrap input { padding-left: 42px; }
+select:focus, input[type="search"]:focus { border-color: var(--marca); box-shadow: 0 0 0 4px var(--foco); }
+
+/* controle segmentado Químico / Biológico */
+.segmento {
+  position: relative;
+  display: inline-flex;
+  justify-self: start;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 999px;
+  background: var(--sup-2);
+  border: 1px solid var(--borda);
+}
+.segmento input { position: absolute; opacity: 0; pointer-events: none; }
+.segmento label {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.segmento input:checked + label { background: var(--marca); color: var(--marca-ink); }
+.segmento input:focus-visible + label { box-shadow: 0 0 0 4px var(--foco); }
+
+/* chips das classes */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip label {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--sup-2);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, background-color 0.15s, opacity 0.15s;
+  opacity: 0.6;
+}
+.chip label .badge-eficacia { margin: 0; filter: grayscale(0.8); }
+.chip input:checked + label { opacity: 1; color: var(--ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--sup)); }
+.chip input:checked + label .badge-eficacia { filter: none; }
+.chip input:focus-visible + label { box-shadow: 0 0 0 4px var(--foco); }
+
+.aviso-bio {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  background: var(--aviso-bg);
+  color: var(--aviso-ink);
+  border: 1px solid var(--aviso-borda);
+}
+
+.manual { display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
+
+.status { margin: 22px 2px 12px; font-size: 14px; color: var(--ink-2); }
+.status .erro { color: #d9534f; font-weight: 600; }
+
+/* ---------- cards ---------- */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.vazio { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--ink-2); background: var(--sup); border: 1px dashed var(--borda); border-radius: 18px; margin: 0; }
+
+.produto {
+  background: var(--sup);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.produto:hover { box-shadow: var(--sombra-hover); transform: translateY(-2px); }
+.produto-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.produto h3 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.produto .doenca { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+.badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex: none; max-width: 50%; }
+
+.badge-eficacia {
+  --c: #0d6efd;
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.rot-sec { font-size: 12px; font-weight: 600; color: var(--ink-2); margin: 0 0 -6px; }
+.ias { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ias li {
+  font-size: 14.5px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--sup-2);
+  border: 1px solid var(--borda);
+}
+.doses { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: auto 0 0; }
+.doses div { padding: 8px 10px; border-radius: 10px; background: var(--marca-suave); }
+.doses dt { font-size: 12px; color: var(--ink-2); }
+.doses dd { margin: 0; font-weight: 600; font-size: 15px; }
+
+/* ---------- rodapé ---------- */
+.rodape {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 16px;
+}
+.bloco { background: var(--sup); border: 1px solid var(--borda); border-radius: 18px; padding: 18px 20px; }
+.bloco h2 { font-size: 16px; margin: 0 0 12px; }
+.legenda, .grupos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
+.legenda li { display: flex; align-items: center; gap: 10px; }
+.legenda small { color: var(--ink-2); margin-left: auto; font-size: 13px; }
+.grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; color: var(--ink-2); }
+.grupos b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+
+.referencia { margin-top: 24px; font-size: 13.5px; color: var(--ink-2); border-top: 1px solid var(--borda); padding-top: 16px; }
+.referencia p { margin: 0 0 6px; }
+
+@media (max-width: 760px) {
+  .linha, .rodape { grid-template-columns: minmax(0, 1fr); }
+  .grupos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .sub, .tema-txt { display: none; }
+  .logo img { width: 84px; }
+  .btn-tema { padding: 0 12px; }
+  .painel { padding: 16px; border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .produto:hover { transform: none; }
+}
+
+[hidden] { display: none !important; }
+#mensagem_biologico:empty { display: none; }
+.doses dd small { font-weight: 400; font-size: 12px; color: var(--ink-2); margin-left: 4px; white-space: nowrap; }
